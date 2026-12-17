@@ -1,0 +1,8 @@
+node_modules/
+session/
+database/*.json
+database/*.db
+database/*.db-*
+database/*.tmp
+tmp/
+*.log

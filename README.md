@@ -84,6 +84,20 @@ npm start
 
 Edit config.js dulu untuk isi BOTNUM dan OWNER.
 
+### Termux
+
+```bash
+pkg update
+pkg install nodejs git ffmpeg
+cd kenn-zapo-base
+npm install
+npm test
+npm start
+```
+
+Project menyimpan session dan database lokal di folder `session/` dan `database/`.
+Jangan membagikan folder `session/` karena berisi kredensial perangkat WhatsApp.
+
 ### Pairing
 
 Saat bot dijalankan, pairing code 8 digit akan muncul di terminal:

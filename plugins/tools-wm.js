@@ -1,5 +1,3 @@
-import { Sticker, StickerTypes } from 'wa-sticker-formatter'
-import sharp                      from 'sharp'
 import config                     from '../config.js'
 
 const handler = async (m, { conn }) => {
@@ -25,6 +23,8 @@ const handler = async (m, { conn }) => {
   await conn.sendMessage(m.from, { react: { text: '⏳', key: m.key } })
 
   try {
+    const { Sticker, StickerTypes } = await import('wa-sticker-formatter')
+    const { default: sharp } = await import('sharp')
     const buffer = quotedIsSticker
       ? await m.quoted.download()
       : await m.download()
@@ -67,7 +67,7 @@ const handler = async (m, { conn }) => {
   } catch (e) {
     console.error('[wm] Error:', e.message)
     await conn.sendMessage(m.from, { react: { text: '❌', key: m.key } })
-    return m.reply(`Gagal ganti watermark.\n\nDetail: ${e.message}`)
+    return m.reply(`Gagal ganti watermark.\n\nModul stiker/image belum tersedia atau input tidak valid.\nDetail: ${e.message}`)
   }
 }
 

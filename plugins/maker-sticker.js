@@ -1,7 +1,7 @@
-import { Sticker, StickerTypes } from 'wa-sticker-formatter'
 import config from '../config.js'
 
 async function createSticker(buffer) {
+  const { Sticker, StickerTypes } = await import('wa-sticker-formatter')
   const sticker = new Sticker(buffer, {
     pack   : config.OWNER_NAME,
     author : config.WM,
@@ -45,7 +45,7 @@ const handler = async (m, { conn }) => {
   } catch (e) {
     console.error('[stiker] Error:', e.message)
     await conn.sendMessage(m.from, { react: { text: '❌', key: m.key } })
-    await m.reply(`Gagal membuat stiker.\n\nDetail: ${e.message}`)
+    await m.reply(`Gagal membuat stiker.\n\nModul stiker belum tersedia atau input tidak valid.\nDetail: ${e.message}`)
   }
 }
 

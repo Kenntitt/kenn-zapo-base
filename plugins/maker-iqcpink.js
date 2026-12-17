@@ -1,9 +1,15 @@
-import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas'
 import { writeFile, readFile, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import config from '../config.js'
+
+let canvasApi = null
+
+async function getCanvasApi() {
+  if (!canvasApi) canvasApi = await import('@napi-rs/canvas')
+  return canvasApi
+}
 
 const __dirname  = dirname(fileURLToPath(import.meta.url))
 const ASSETS_DIR = join(__dirname, '..', 'assets', 'iqcpink')
@@ -88,11 +94,13 @@ async function drawAppleEmoji(ctx, emoji, x, y, size) {
     return
   }
   const buf = Buffer.from(b64, 'base64')
+  const { loadImage } = await getCanvasApi()
   const img = await loadImage(buf)
   ctx.drawImage(img, x - size / 2, y - size / 2, size, size)
 }
 
 async function ensureAssets() {
+  const { GlobalFonts } = await getCanvasApi()
   if (assetsReady) return
   await mkdir(join(ASSETS_DIR, 'fonts'), { recursive: true })
 
@@ -190,6 +198,7 @@ function wrapText(ctx, text, maxWidth, fontSize) {
 }
 
 async function render(text, time) {
+  const { createCanvas, loadImage } = await getCanvasApi()
   await ensureAssets()
 
   const s = { ...DEFAULT_STATE, text, time }
